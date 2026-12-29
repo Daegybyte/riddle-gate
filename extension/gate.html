@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riddle Gate</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="gate.js"></script>
+</head>
+<body class="gate">
+  <main>
+    <svg class="troll" viewBox="0 0 320 170" aria-hidden="true">
+      <path class="arch" d="M10 170V120C10 50 80 8 160 8s150 42 150 112v50h-36v-46c0-48-52-80-114-80S46 76 46 124v46z"/>
+      <path class="moss" d="M10 122c0-72 70-114 150-114s150 42 150 114c-12-8-14-34-28-40-10 8-18-20-34-22-12 10-20-14-38-14-14 12-26-8-50-8s-36 20-50 8c-18 0-26 24-38 14-16 2-24 30-34 22-14 6-16 32-28 40z"/>
+      <g class="eyes">
+        <ellipse cx="126" cy="118" rx="19" ry="16"/><ellipse cx="194" cy="118" rx="19" ry="16"/>
+        <ellipse class="pupil" cx="126" cy="119" rx="5" ry="11"/><ellipse class="pupil" cx="194" cy="119" rx="5" ry="11"/>
+      </g>
+      <path class="nose" d="M150 132c-10 20 30 20 20 0"/>
+    </svg>
+
+    <h1 id="speech" aria-live="polite">Who knocks?</h1>
+    <p id="aside"></p>
+
+    <ol id="progress" aria-label="Riddles solved"><li></li><li></li><li></li></ol>
+
+    <section id="play" hidden>
+      <blockquote id="riddle"></blockquote>
+      <p id="notice" role="status" hidden></p>
+      <p id="hint" hidden></p>
+      <form id="form">
+        <label for="guess">Your answer</label>
+        <div class="row">
+          <input id="guess" maxlength="80" autocomplete="off" required>
+          <button id="submit">Answer</button>
+        </div>
+      </form>
+      <p id="feedback" role="status"></p>
+    </section>
+
+    <button id="next" hidden>Next riddle</button>
+    <button id="leave" class="quiet">Turn back and get on with my day</button>
+  </main>
+</body>
+</html>

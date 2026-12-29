@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riddle Gate settings</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="options.js"></script>
+  <script type="module" src="options-ai.js"></script>
+</head>
+<body>
+  <main class="settings">
+    <h1>Riddle Gate</h1>
+    <p>Old Bracken guards these sites. Beat him at riddles and he lets you in for a while.</p>
+
+    <h2>Guarded sites</h2>
+    <ul id="sites"></ul>
+    <form id="add">
+      <label for="site">Add a site</label>
+      <div class="row">
+        <input id="site" placeholder="reddit.com" autocomplete="off" required>
+        <button>Add</button>
+      </div>
+      <p id="message" role="status"></p>
+    </form>
+
+    <h2>After you win</h2>
+    <label for="minutes">Leave the gate open for</label>
+    <select id="minutes">
+      <option value="5">5 minutes</option>
+      <option value="15">15 minutes</option>
+      <option value="30">30 minutes</option>
+      <option value="60">1 hour</option>
+    </select>
+
+    <h2>Riddles</h2>
+    <label for="source">Who writes the riddles</label>
+    <select id="source">
+      <option value="chrome">Chrome's built-in AI (free, on this computer)</option>
+      <option value="claude">Claude (your own API key)</option>
+      <option value="ollama">Ollama (free, on this computer, needs setup)</option>
+      <option value="built-in">No AI, just the built-in riddles</option>
+    </select>
+    <p id="ai" role="status">Checking...</p>
+
+    <div class="panel" data-choice="chrome">
+      <button id="download" hidden>Download AI riddles</button>
+    </div>
+
+    <div class="panel" data-choice="claude">
+      <form id="claude-form">
+        <p>You need an API key from the <a href="https://platform.claude.com" target="_blank" rel="noreferrer">Claude Console</a>. Anthropic, which makes Claude, charges you for what you use.</p>
+        <p>Riddles and your guesses will be sent to Anthropic with your key. The sites you visit are never sent.</p>
+        <p>Your key is encrypted and kept in this browser, but someone who can use your computer could still use it. Make a separate key for Riddle Gate, in a workspace with a <a href="https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console" target="_blank" rel="noreferrer">low monthly spending limit</a>.</p>
+        <label for="claude-key">Claude API key</label>
+        <input id="claude-key" type="password" autocomplete="off" spellcheck="false" required>
+        <button id="claude-save">Agree and use Claude</button>
+      </form>
+      <div id="claude-ready" hidden>
+        <label for="claude-model">Claude model</label>
+        <select id="claude-model"></select>
+        <button id="claude-forget" class="quiet">Delete my key</button>
+      </div>
+    </div>
+
+    <div class="panel" data-choice="ollama">
+      <p><a href="https://ollama.com" target="_blank" rel="noreferrer">Ollama</a> is a free program that runs AI on your computer. Install it, download a model, then connect.</p>
+      <button id="ollama-connect">Connect to Ollama</button>
+      <div id="ollama-ready" hidden>
+        <label for="ollama-model">Ollama model</label>
+        <select id="ollama-model"></select>
+      </div>
+    </div>
+
+    <p id="ai-message" role="status"></p>
+    <p><a href="gate.html">Play a practice round</a></p>
+
+    <h2>Your privacy</h2>
+    <p>Riddle Gate looks at the address of each page you open to spot the sites you guard. That happens on this computer. Your browsing is never saved or sent to anyone.</p>
+  </main>
+</body>
+</html>
