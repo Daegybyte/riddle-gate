@@ -10,7 +10,8 @@
   "scripts": {
     "package": "node scripts/package.js",
     "test": "node --test \"test/*.test.js\"",
-    "test:browser": "node --test test/browser.e2e.js"
+    "test:browser": "node --test test/browser.e2e.js",
+    "test:android": "node --test android/test/pages.e2e.js"
   },
   "devDependencies": {
     "playwright": "^1.66.1"

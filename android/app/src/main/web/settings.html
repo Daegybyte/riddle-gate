@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riddle Gate</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="settings.css">
+  <script src="platform.js"></script>
+  <script type="module" src="settings.js"></script>
+  <script type="module" src="options-ai.js"></script>
+</head>
+<body>
+  <main class="settings">
+    <h1>Riddle Gate</h1>
+    <p>Old Bracken guards the apps you choose. Beat him at riddles and he lets you in for a while.</p>
+
+    <section id="setup" hidden>
+      <h2>Before he can stand guard</h2>
+      <div id="need-usage">
+        <p>Riddle Gate needs <strong>usage access</strong> to see which app you open, even when Riddle Gate is closed. It uses this only to spot the apps you guard. What you open is never saved or sent to anyone.</p>
+        <button id="usage">Agree and open settings</button>
+      </div>
+      <div id="need-overlay">
+        <p>Riddle Gate needs to <strong>display over other apps</strong> so the gate can open in front of an app you guard.</p>
+        <button id="overlay">Open settings</button>
+      </div>
+      <p class="small">Can't switch it on? Open Android's settings, then Apps, then Riddle Gate. Tap the three dots in the corner and choose "Allow restricted settings". Then try again.</p>
+    </section>
+
+    <h2>Guarded apps</h2>
+    <p id="status" role="status"></p>
+    <label for="search">Find an app</label>
+    <input id="search" type="search" autocomplete="off">
+    <ul id="apps"></ul>
+
+    <h2>After you win</h2>
+    <label for="minutes">Leave the gate open for</label>
+    <select id="minutes">
+      <option value="5">5 minutes</option>
+      <option value="15">15 minutes</option>
+      <option value="30">30 minutes</option>
+      <option value="60">1 hour</option>
+    </select>
+
+    <h2>Riddles</h2>
+    <label for="source">Who writes the riddles</label>
+    <select id="source">
+      <option value="built-in">No AI, just the built-in riddles</option>
+      <option value="claude">Claude (your own API key)</option>
+    </select>
+    <p id="ai" role="status">Checking...</p>
+
+    <div class="panel" data-choice="claude">
+      <form id="claude-form">
+        <p>You need an API key from the <a href="https://platform.claude.com">Claude Console</a>. Anthropic, which makes Claude, charges you for what you use.</p>
+        <p>Riddles and your guesses will be sent to Anthropic with your key. The apps you open are never sent.</p>
+        <p>Your key is encrypted and kept on this phone, but someone who can use your phone could still use it. Make a separate key for Riddle Gate, in a workspace with a <a href="https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console">low monthly spending limit</a>.</p>
+        <label for="claude-key">Claude API key</label>
+        <input id="claude-key" type="password" autocomplete="off" spellcheck="false" required>
+        <button id="claude-save">Agree and use Claude</button>
+      </form>
+      <div id="claude-ready" hidden>
+        <label for="claude-model">Claude model</label>
+        <select id="claude-model"></select>
+        <button id="claude-forget" class="quiet">Delete my key</button>
+      </div>
+    </div>
+
+    <!-- The shared options-ai.js expects these, but phones don't offer Chrome's AI or Ollama. -->
+    <div hidden>
+      <button id="download"></button>
+      <button id="ollama-connect"></button>
+      <div id="ollama-ready"><select id="ollama-model"></select></div>
+    </div>
+
+    <p id="ai-message" role="status"></p>
+    <p><a href="gate.html">Play a practice round</a></p>
+
+    <h2>Your privacy</h2>
+    <p>Riddle Gate checks which app is open, to spot the ones you guard. That happens on this phone. It is never saved or sent to anyone.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Old Bracken, from extension/gate.html, sized for a launcher icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="560" android:viewportHeight="560">
+    <group android:translateX="120" android:translateY="190">
+        <path android:fillColor="#45554B" android:pathData="M10,170V120C10,50 80,8 160,8s150,42 150,112v50h-36v-46c0,-48 -52,-80 -114,-80S46,76 46,124v46z" />
+        <path android:fillColor="#4D6B43" android:pathData="M10,122c0,-72 70,-114 150,-114s150,42 150,114c-12,-8 -14,-34 -28,-40 -10,8 -18,-20 -34,-22 -12,10 -20,-14 -38,-14 -14,12 -26,-8 -50,-8s-36,20 -50,8c-18,0 -26,24 -38,14 -16,2 -24,30 -34,22 -14,6 -16,32 -28,40z" />
+        <path android:fillColor="#F0B64A" android:pathData="M107,118a19,16 0,1 0,38 0a19,16 0,1 0,-38 0zM175,118a19,16 0,1 0,38 0a19,16 0,1 0,-38 0z" />
+        <path android:fillColor="#131A17" android:pathData="M121,119a5,11 0,1 0,10 0a5,11 0,1 0,-10 0zM189,119a5,11 0,1 0,10 0a5,11 0,1 0,-10 0z" />
+        <path android:strokeColor="#6D8A61" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M150,132c-10,20 30,20 20,0" />
+    </group>
+</vector>
