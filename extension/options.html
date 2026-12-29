@@ -38,6 +38,7 @@
     <select id="source">
       <option value="chrome">Chrome's built-in AI (free, on this computer)</option>
       <option value="claude">Claude (your own API key)</option>
+      <option value="gemini">Gemini (your own API key, has a free plan)</option>
       <option value="ollama">Ollama (free, on this computer, needs setup)</option>
       <option value="built-in">No AI, just the built-in riddles</option>
     </select>
@@ -60,6 +61,23 @@
         <label for="claude-model">Claude model</label>
         <select id="claude-model"></select>
         <button id="claude-forget" class="quiet">Delete my key</button>
+      </div>
+    </div>
+
+    <div class="panel" data-choice="gemini">
+      <form id="gemini-form">
+        <p>You need an API key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>. Google has a free plan with limits. If you turn on billing, Google charges you for what you use.</p>
+        <p>Riddles and your guesses will be sent to Google with your key. On the free plan, Google can use them to improve its products and people there may read them, so don't type anything private. The sites you visit are never sent.</p>
+        <p>Google's rules: you must be 18 or older. In the European Economic Area, Switzerland and the UK, use a key with billing turned on.</p>
+        <p>Your key is encrypted and kept in this browser, but someone who can use your computer could still use it. Make a separate key for Riddle Gate. If billing is on, set a <a href="https://ai.google.dev/gemini-api/docs/billing" target="_blank" rel="noreferrer">low monthly spend cap</a>.</p>
+        <label for="gemini-key">Gemini API key</label>
+        <input id="gemini-key" type="password" autocomplete="off" spellcheck="false" required>
+        <button id="gemini-save">Agree and use Gemini</button>
+      </form>
+      <div id="gemini-ready" hidden>
+        <label for="gemini-model">Gemini model</label>
+        <select id="gemini-model"></select>
+        <button id="gemini-forget" class="quiet">Delete my key</button>
       </div>
     </div>
 

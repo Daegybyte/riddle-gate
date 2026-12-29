@@ -1,6 +1,6 @@
 // Writes, judges and solves riddles with whichever AI the player chose.
 // `ask(system, request, schema, timeoutMs)` is the only part that differs between AIs:
-// see chrome-ai.js, claude.js and ollama.js.
+// see chrome-ai.js, claude.js, gemini.js and ollama.js.
 
 import { JUDGE, WRITER, judgeRequest, writeRequest } from "./prompts.js";
 

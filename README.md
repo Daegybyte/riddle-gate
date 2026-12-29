@@ -19,6 +19,8 @@ one:
 - **[Ollama](https://ollama.com)**, a free program that runs AI on your own computer, in the
   extension. Use this in Brave, which leaves out Chrome's AI.
 - **Claude**, in the extension or the Android app, with your own API key, which you pay for.
+- **Gemini**, in the extension or the Android app, with your own API key. Google has a free plan with
+  limits.
 
 The game also ships with 24 original riddles, so it works with no AI at all.
 
@@ -47,7 +49,7 @@ Android 16 phone the gate opened in front of another app.
 
 ## Turn on the AI
 
-You choose who writes the riddles in the settings. The Android app offers Claude or the built-in
+You choose who writes the riddles in the settings. The Android app offers Claude, Gemini or the built-in
 riddles.
 
 **Chrome's built-in AI:** if your computer supports it, you will see a button to download it.
@@ -67,6 +69,12 @@ riddles.
 2. In the settings, choose **Claude**, paste the key, and press **Agree and use Claude**.
 3. Pick a model if you like. It starts on Claude Haiku 5.5, which costs the least.
 
+**Gemini:**
+
+1. Make an API key in [Google AI Studio](https://aistudio.google.com/apikey). You must be 18 or older.
+2. In the settings, choose **Gemini**, paste the key, and press **Agree and use Gemini**.
+3. On the free plan, Google can use your riddles and guesses to improve its products, so don't type anything private. If you turn on billing, set a [low monthly spend cap](https://ai.google.dev/gemini-api/docs/billing). In the European Economic Area, Switzerland and the UK, Google's terms call for a key with billing turned on.
+
 ## How it works
 
 ```
@@ -79,6 +87,8 @@ extension/lib/local-ai.js    writes, judges and solves riddles with that AI
 extension/lib/chrome-ai.js   calls to Chrome's built-in AI
 extension/lib/ollama.js      calls to Ollama
 extension/lib/claude.js      calls to Claude
+extension/lib/gemini.js      calls to Gemini
+extension/lib/own-key.js     tests and saves the player's own Claude or Gemini key
 extension/lib/secret.js      encrypts that key
 scripts/package.js        zips the extension folder for the Chrome Web Store
 android/                  the Android app, which packs in the game files above
@@ -140,7 +150,7 @@ Python 3.
 ## Privacy
 
 Nothing is ever sent to the developer. The [privacy policy](PRIVACY.md) covers the extension and the
-Android app: what stays on your device, what goes to Anthropic if you choose Claude, and the Chrome
+Android app: what stays on your device, what goes to Anthropic or Google if you choose Claude or Gemini, and the Chrome
 Web Store's Limited Use rules.
 
 ## Limits

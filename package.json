@@ -1,6 +1,6 @@
 {
   "name": "riddle-gate",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "A browser extension that makes you win a riddle game before a distracting site opens.",
   "private": true,
   "type": "module",

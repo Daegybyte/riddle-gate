@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import { askClaude } from "../extension/lib/claude.js";
+import { claude } from "../extension/lib/claude.js";
+import { gemini } from "../extension/lib/gemini.js";
 import { Keeper } from "../extension/lib/keeper.js";
 import { LocalAi } from "../extension/lib/local-ai.js";
 
@@ -67,7 +68,7 @@ test("sends Claude a well-formed request and rejects unusable replies", async ()
     return Response.json(reply.body, { status: reply.status ?? 200 });
   };
   const say = (text, stop_reason = "end_turn") => ({ body: { stop_reason, content: [{ type: "text", text }] } });
-  const ai = new LocalAi(askClaude({ key: "k", model: "claude-haiku-5-5" }));
+  const ai = new LocalAi(claude.ask({ key: "k", model: "claude-haiku-5-5" }));
   const judge = () => ai.judge(riddle("owl"), "night bird");
 
   reply = say(JSON.stringify({ correct: true, comment: "Hrmph." }));
@@ -86,4 +87,36 @@ test("sends Claude a well-formed request and rejects unusable replies", async ()
   await assert.rejects(judge(), /did not accept that key/);
   reply = { status: 429, body: { error: { message: "Too many requests" } } };
   await assert.rejects(judge(), /Too many requests/);
+});
+
+test("sends Gemini a well-formed request and rejects unusable replies", async () => {
+  let sent;
+  let reply;
+  globalThis.fetch = async (url, options) => {
+    sent = { url, headers: options.headers, body: JSON.parse(options.body) };
+    return Response.json(reply.body, { status: reply.status ?? 200 });
+  };
+  const say = (text, finishReason = "STOP") => ({
+    body: { candidates: [{ finishReason, content: { parts: [{ text: "Hmm", thought: true }, { text }] } }] },
+  });
+  const ai = new LocalAi(gemini.ask({ key: "k", model: "gemini-3.5-flash-lite" }));
+  const judge = () => ai.judge(riddle("owl"), "night bird");
+
+  reply = say(JSON.stringify({ correct: true, comment: "Hrmph." }));
+  assert.deepEqual(await judge(), { correct: true, comment: "Hrmph." });
+  assert.equal(sent.url, "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent");
+  assert.equal(sent.headers["x-goog-api-key"], "k");
+  assert.ok(sent.body.generationConfig.responseJsonSchema.properties.correct);
+  assert.equal(JSON.parse(sent.body.contents[0].parts[0].text).players_guess, "night bird");
+
+  for (const bad of [say("", "SAFETY"), say(`{"correct":tr`, "MAX_TOKENS"), say("not json"), { body: {} }]) {
+    reply = bad;
+    await assert.rejects(judge());
+  }
+  reply = { body: { promptFeedback: { blockReason: "OTHER" } } };
+  await assert.rejects(judge(), /no usable answer \(OTHER\)/);
+  reply = { status: 400, body: { error: { message: "API key not valid. Please pass a valid API key." } } };
+  await assert.rejects(judge(), /did not accept that key/);
+  reply = { status: 429, body: { error: { message: "Quota exceeded for metric: x" } } };
+  await assert.rejects(judge(), /reached its limit/);
 });

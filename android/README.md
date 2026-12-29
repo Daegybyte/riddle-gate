@@ -9,7 +9,7 @@ Needs Android 11 or newer.
 The game is not copied here. The build packs the files in [`../extension`](../extension) into the app, so a change to a riddle, a rule or the look reaches both.
 
 ```
-extension/                    the game: riddles, rules, answer checking, Claude, the gate page
+extension/                    the game: riddles, rules, answer checking, Claude, Gemini, the gate page
 
 android/app/src/main/web/     what differs on a phone
   platform.js                 stands in for the browser's chrome.* functions
@@ -47,6 +47,6 @@ cd .. && npm run test:android    # plays the app's pages in Chromium
 
 - It guards apps, not websites. Guard your phone's browser app to cover those.
 - In split screen, it only notices the app you touched last.
-- Chrome's AI and Ollama are for computers. On a phone, choose Claude or the built-in riddles.
+- Chrome's AI and Ollama are for computers. On a phone, choose Claude, Gemini or the built-in riddles.
 - Some phones close background apps to save battery. If the gate stops appearing, set Riddle Gate's battery use to unrestricted.
 - You can always turn it off. It is a speed bump, not a lock.

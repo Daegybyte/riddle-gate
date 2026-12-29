@@ -42,7 +42,7 @@ test("forgives typos, but not different words", () => {
     ["butterfly", "buterfley"], ["compass", "maybe a compas"], ["spider web", "spiderweb"],
   ]) assert.ok(close(answer, guess), guess);
   for (const [answer, guess] of [
-    ["book", "look"], ["book", "boot"], ["moon", "noon"], ["moon", "sun"], ["snow", "show"], ["key", "kye"], ["seed", "tree"], ["moon", ""], ["bottle", "throttle"],
+    ["book", "look"], ["book", "boot"], ["moon", "noon"], ["moon", "sun"], ["snow", "show"], ["key", "kye"], ["seed", "tree"], ["moon", ""], ["bottle", "throttle"], ["bottle", "battle"], ["road", "train"], ["trail", "train"], ["clock", "cloak"],
   ]) assert.ok(!close(answer, guess), guess);
 });
 

@@ -29,10 +29,11 @@ export function isCloseMatch(riddle, guess) {
   return [riddle.answer, ...riddle.accept].some((a) => isTypoOf(typed, singular(normalise(a))));
 }
 
-// Short words need more care: changing one letter of "book" gives "look", "cook" and "boot".
+// Changing one letter often makes a different word, such as "battle" for "bottle", so only long
+// words may have a changed letter. Shorter ones may have one missing, extra or swapped.
 function isTypoOf(typed, wanted) {
   if (wanted.length < 4 || typed[0] !== wanted[0]) return false;
-  if (wanted.length === 4 && typed.length === 4 && !isSwap(typed, wanted)) return false;
+  if (wanted.length < 8 && typed.length === wanted.length && !isSwap(typed, wanted)) return false;
   return editDistance(typed, wanted) <= (wanted.length >= 8 ? 2 : 1);
 }
 

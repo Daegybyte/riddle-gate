@@ -68,8 +68,8 @@ export class BuiltInSource {
 }
 
 /**
- * Riddles written by AI. The "referee" writes and judges them: Claude, Chrome's
- * built-in AI or Ollama. It judges guesses on every riddle, built in or not.
+ * Riddles written by AI. The "referee" writes and judges them: Claude, Gemini,
+ * Chrome's built-in AI or Ollama. It judges guesses on every riddle, built in or not.
  *
  * AI riddles nobody has seen yet are saved for the next game. Without any saved, the first
  * riddle is built in, so the player never waits while the AI writes. Built-in riddles also

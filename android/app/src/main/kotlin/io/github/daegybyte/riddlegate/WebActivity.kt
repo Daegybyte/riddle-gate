@@ -79,7 +79,7 @@ abstract class WebActivity : Activity() {
         }
 
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
-            if (request.url.host != HOST) return null // Only Claude's API, if the player chose it.
+            if (request.url.host != HOST) return null // Only the API of the AI the player chose.
             val path = request.url.path!!.trimStart('/')
             return try {
                 WebResourceResponse(typeOf(path), "utf-8", read(path).inputStream())

@@ -136,3 +136,21 @@ test("a Claude key is tested, then kept encrypted", async () => {
   await page.reload();
   await page.waitForSelector("#claude-ready:visible");
 });
+
+test("a Gemini key is tested, then kept encrypted", async () => {
+  const { page } = await open("settings.html");
+  const key = "gemini-test";
+  await page.context().route("https://generativelanguage.googleapis.com/**", (route) => route.fulfill({
+    json: { candidates: [{ finishReason: "STOP", content: { parts: [{ text: '{"correct":true,"comment":"Fine."}' }] } }] },
+    headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" },
+  }));
+  await page.waitForFunction(() => document.getElementById("ai").textContent !== "Checking...");
+  await page.selectOption("#source", "gemini");
+  await page.fill("#gemini-key", key);
+  await page.click("#gemini-save");
+  await page.waitForSelector("#gemini-ready:visible");
+  const saved = await page.evaluate(() => JSON.stringify(localStorage));
+  assert.ok(saved.includes("geminiKey") && !saved.includes(key));
+  await page.reload();
+  await page.waitForSelector("#gemini-ready:visible");
+});

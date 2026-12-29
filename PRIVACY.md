@@ -4,8 +4,8 @@ Last updated: December 29, 2026
 
 Riddle Gate never sends your data to its developer. It has no accounts, ads or analytics. Riddle
 Gate never sends the addresses of pages you visit, or the names of apps you use, to anyone. If you
-choose Claude as your riddle writer, riddles and your guesses are sent to Anthropic, as described
-below. With every other choice, they stay on your device.
+choose Claude or Gemini as your riddle writer, riddles and your guesses are sent to Anthropic or
+Google, as described below. With every other choice, they stay on your device.
 
 This policy covers the browser extension and the Android app.
 
@@ -22,7 +22,7 @@ error from your chosen AI, and which AI and model you chose are stored in your b
 computer. Passes are cleared when you close the browser. Everything else is deleted when you remove
 the extension.
 
-**Your guesses.** Unless you choose Claude, guesses are checked on your computer. If you choose
+**Your guesses.** Unless you choose Claude or Gemini, guesses are checked on your computer. If you choose
 Ollama, your guesses and the riddles go to the Ollama program on your own computer. Riddle Gate does
 not offer Ollama's cloud models. If you choose Chrome's built-in AI, it also runs on your computer.
 Chrome downloads that AI model from Google, and
@@ -45,7 +45,7 @@ an app you guard. It cannot see what is on your screen.
 and the same game data the extension keeps are stored in Riddle Gate's private storage on your
 phone. The app opts out of Android's backups. Uninstalling the app deletes all of it.
 
-**Your guesses.** Unless you choose Claude, guesses are checked on your phone.
+**Your guesses.** Unless you choose Claude or Gemini, guesses are checked on your phone.
 
 **Android's web viewer.** The app draws its pages with the web viewer built into Android, which
 Google provides. It may send Google diagnostic data if your phone's settings allow that.
@@ -60,11 +60,21 @@ built-in riddles. When you add a key or change the model, one sample riddle is s
 works. Your key is sent with them, so Anthropic can charge your account.
 [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy) applies.
 
-**Your Claude API key.** Your key is stored encrypted, in your browser or in the Android app's
-private storage. It is sent only to Anthropic. It is never synced to other devices or shown to
-websites. The encryption does not protect it from someone who can use your computer, browser or
-phone, so use a separate key with a low spending limit. You can delete the key in settings at any
-time.
+**Gemini.** This is off unless you choose it in settings and add your own Gemini API key. Then
+riddles, the answers to recent riddles, and your guesses, including your guesses at built-in
+riddles, are sent over an encrypted connection to Google, the company that makes Gemini, to write
+and judge riddles. When you add a key or change the model, one sample riddle is sent to check that
+it works. Your key is sent with them, so Google can apply your account's limits and charges. If your
+key is on Google's free plan, Google can use what is sent to improve its products, and people may
+read it, so don't type anything private. Google says it does not use content from paid plans to
+improve its products. The [Gemini API terms](https://ai.google.dev/gemini-api/terms) and
+[Google's privacy policy](https://policies.google.com/privacy) apply.
+
+**Your API keys.** Your keys are stored encrypted, in your browser or in the Android app's private
+storage. A Claude key is sent only to Anthropic, and a Gemini key only to Google. They are never
+synced to other devices or shown to websites. The encryption does not protect them from someone who
+can use your computer, browser or phone, so use separate keys with low spending limits. You can
+delete a key in settings at any time.
 
 **Selling and sharing.** Your data is never sold, shared in any other way, or used for ads or credit
 decisions.

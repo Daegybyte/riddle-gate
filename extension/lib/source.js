@@ -2,11 +2,11 @@
 // the game uses the riddles that ship with the extension.
 
 import { askChrome, chromeAiStatus } from "./chrome-ai.js";
-import { askClaude, savedClaude } from "./claude.js";
 import { AiSource, BuiltInSource } from "./game.js";
 import { Keeper } from "./keeper.js";
 import { LocalAi } from "./local-ai.js";
 import { askOllama, readyOllamaModel } from "./ollama.js";
+import { OWN_KEY_AIS, savedKey } from "./own-key.js";
 
 /** The player's choice, or a sensible default: Brave has no built-in AI. */
 export const currentChoice = (settings) => settings.riddleSource ?? (navigator.brave ? "built-in" : "chrome");
@@ -27,10 +27,10 @@ export async function chooseSource(settings) {
 
 async function findReferee(choice) {
   if (choice === "chrome" && (await chromeAiStatus()) === "available") return refereeFor(new LocalAi(askChrome));
-  if (choice === "claude") {
-    const claude = await savedClaude();
-    // Claude skips the "solve your own riddle" check, which would cost the player extra.
-    return claude && refereeFor(new LocalAi(askClaude(claude), { solvesOwnRiddles: false }));
+  if (choice in OWN_KEY_AIS) {
+    const saved = await savedKey(choice);
+    // These skip the "solve your own riddle" check, which would cost the player extra.
+    return saved && refereeFor(new LocalAi(OWN_KEY_AIS[choice].ask(saved), { solvesOwnRiddles: false }));
   }
   if (choice === "ollama") {
     const model = await readyOllamaModel();

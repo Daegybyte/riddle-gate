@@ -296,3 +296,62 @@ test("plays with Claude using the player's own key, faked, and keeps the key pri
   await options.waitForSelector("#claude-form:visible");
   assert.equal(await options.evaluate(async () => (await chrome.storage.local.get("claudeKey")).claudeKey), undefined);
 });
+
+test("plays with Gemini beside a saved Claude key, faked, and keeps both keys private", async () => {
+  const KEYS = { claude: "sk-ant-test-key", gemini: "gemini-test-key" };
+  const both = await launch(realExtension);
+  const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
+  const replies = {
+    riddles: { riddles: ["owl", "bell"].map((answer) => ({ text: `Gemini ${answer.length}\nis my riddle`, answer, accept: [], hint: "Hm." })) },
+    correct: { correct: true, comment: "Gemini agrees." },
+  };
+  const sent = [];
+  const reply = (route, status, json) => route.fulfill({ status, json, headers: cors });
+  await both.context.route("https://api.anthropic.com/**", (route) =>
+    reply(route, 200, { stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({ correct: true, comment: "" }) }] }));
+  await both.context.route("https://generativelanguage.googleapis.com/**", (route) => {
+    const request = route.request();
+    if (request.method() === "OPTIONS") return reply(route, 200, {});
+    if (request.headers()["x-goog-api-key"] !== KEYS.gemini) return reply(route, 400, { error: { message: "API key not valid." } });
+    const body = request.postDataJSON();
+    sent.push({ url: request.url(), body });
+    const text = JSON.stringify(replies[Object.keys(body.generationConfig.responseJsonSchema.properties)[0]]);
+    return reply(route, 200, { candidates: [{ finishReason: "STOP", content: { parts: [{ text }] } }] });
+  });
+
+  const options = await visit(`chrome-extension://${both.id}/options.html`, both.context);
+  await options.selectOption("#source", "claude");
+  await options.fill("#claude-key", KEYS.claude);
+  await options.click("#claude-save");
+  await options.waitForSelector("text=Claude is on.");
+  await options.selectOption("#source", "gemini");
+  await options.waitForSelector("#gemini-form:visible");
+  if (shots) await options.screenshot({ path: join(shots, "gemini-setup.png"), fullPage: true });
+  await options.fill("#gemini-key", "wrong");
+  await options.click("#gemini-save");
+  await options.waitForSelector("text=Google did not accept that key.");
+  await options.fill("#gemini-key", KEYS.gemini);
+  await options.click("#gemini-save");
+  await options.waitForSelector("text=Gemini is on.");
+  const stored = JSON.stringify(await options.evaluate(() => chrome.storage.local.get()));
+  assert.ok(stored.includes("geminiKey") && stored.includes("claudeKey"));
+  assert.ok(!stored.includes(KEYS.gemini) && !stored.includes(KEYS.claude), "keys are stored encrypted");
+  await options.selectOption("#gemini-model", "gemini-3.8-flash");
+  await options.waitForSelector("text=That model works.");
+  sent.length = 0;
+
+  const page = await visit("https://www.youtube.com/watch?v=secret", both.context);
+  await guess(page, "night bird");
+  await page.waitForSelector("text=Gemini agrees.");
+  await page.click("#next");
+  await page.waitForSelector("text=Gemini 3");
+  await shoot(page, "gemini-riddle");
+  assert.equal(sent.length, 2, "one request to judge, one to write");
+  assert.ok(sent.every(({ url }) => url.includes("/gemini-3.8-flash:")));
+  assert.ok(!JSON.stringify(sent).includes("youtube"), "sites are never sent");
+
+  await options.click("#gemini-forget");
+  await options.waitForSelector("#gemini-form:visible");
+  await options.selectOption("#source", "claude");
+  await options.waitForSelector("text=Claude is on.");
+});
