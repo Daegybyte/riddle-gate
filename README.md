@@ -79,6 +79,10 @@ The tests use a stand-in for the AI, so they are free and need no key or model d
 
 There is one version: the `extension` folder is exactly what goes to the store. Raise `version` in `extension/manifest.json`, run `npm run package`, and upload `dist/riddle-gate.zip`. Packaging needs Python 3.
 
+## Privacy
+
+Nothing is ever sent to the developer. The [privacy policy](PRIVACY.md) covers what stays on your computer, what goes to Anthropic if you choose Claude, and the Chrome Web Store's Limited Use rules.
+
 ## Limits
 
 - It guards websites in Chrome and Brave on a computer. An Android version is planned.

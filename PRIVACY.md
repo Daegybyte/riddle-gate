@@ -16,6 +16,8 @@ Riddle Gate never sends your data to its developer. It has no accounts, ads or a
 
 **Selling and sharing.** Your data is never sold, shared in any other way, or used for ads or credit decisions.
 
+**Chrome Web Store rules.** Riddle Gate's use of the information it receives complies with the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/policies), including the Limited Use requirements.
+
 If this policy changes, the new version will be posted here with a new date.
 
 Questions: open an issue on this project's GitHub page.
