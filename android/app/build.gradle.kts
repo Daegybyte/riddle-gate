@@ -10,8 +10,8 @@ android {
         applicationId = "io.github.daegybyte.riddlegate"
         minSdk = 30 // Android 11
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "1.0.0"
     }
 
     // One game, two homes: the app ships the browser extension's own files, plus a few of its own.
